@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   // Trampa anti-spam: los bots rellenan este campo oculto, las personas no.
   if (String(b.website || '').trim()) return res.status(200).json({ ok: true });
 
-  for (const campo of ['nombre', 'email', 'empresa', 'mensaje']) {
+  for (const campo of ['nombre', 'email', 'empresa', 'web', 'necesita', 'mensaje']) {
     if (!String(b[campo] || '').trim()) {
       return res.status(400).json({ ok: false, error: 'Falta un campo obligatorio.' });
     }
